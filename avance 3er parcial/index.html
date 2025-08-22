@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CEA-Catavi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <span class="icon"><i class="fas fa-bolt"></i></span>
+      <span>CEA <span class="catavi">Catavi</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#sobre"><i class="fas fa-users"></i> Sobre Nosotros</a></li>
+      <li><a href="#oferta"><i class="fas fa-book"></i> Oferta Académica</a></li>
+      <li><a href="inscripciones.html"><i class="fas fa-pencil-alt"></i> Inscripciones</a></li>
+      <li><a href="#proyectos"><i class="fas fa-lightbulb"></i> Proyectos</a></li>
+      <li><a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Explora CEA Catavi: Educación para el Futuro</h1>
+      <p>
+        Descubre nuestras instalaciones y oferta académica con tecnología 3D, Realidad
+        Aumentada y Virtual. ¡Una nueva forma de vivir la educación!
+      </p>
+      <button class="tour-btn" onclick="toggleTour()">Iniciar Tour Virtual</button>
+    </div>
+  </header>
+
+  <div id="tour-container" style="display: none;">
+    <canvas id="tour-canvas"></canvas>
+  </div>
+
+  <main>
+    <section id="sobre" class="info-section">
+      <h2>Sobre Nosotros</h2>
+      <p>
+        El <strong>Centro de Educación Alternativa Catavi (CEA Catavi)</strong> es una institución educativa ubicada en Llallagua, Potosí, Bolivia, dedicada a la formación técnica, productiva y comunitaria de jóvenes 
+        y adultos. Nuestro objetivo es brindar oportunidades de aprendizaje accesibles y de calidad, enfocadas en el desarrollo de habilidades prácticas y el fortalecimiento de la inserción laboral y el emprendimiento.
+      </p>
+      <p>
+        Nuestro objetivo es formar personas competentes, creativas y comprometidas con el desarrollo de su comunidad, promoviendo valores 
+        como la responsabilidad, el respeto y la superación personal. Creemos que la educación es el motor de transformación social y trabajamos
+        cada día para ser un referente en educación alternativa en Bolivia.
+      </p>
+    </section>
+    <section id="oferta" class="info-section">
+      <h2>Nuestra Oferta Académica</h2>
+      <div class="cards-container">
+        <div class="card">
+          <span class="card-icon" style="color:#ff4f8b;"><i class="fas fa-cut"></i></span>
+          <h3>Sastrería</h3>
+          <p>Domina el arte del diseño y confección de prendas de vestir.</p>
+          <button class="info-btn" data-course="sastreria">Más Información</button>
+        </div>
+        <div class="card">
+          <span class="card-icon" style="color:#ffe066;"><i class="fas fa-lightbulb"></i></span>
+          <h3>Electricidad e Instalaciones</h3>
+          <p>Conviértete en un experto en instalaciones eléctricas seguras y eficientes.</p>
+          <button class="info-btn" data-course="electricidad">Más Información</button>
+        </div>
+        <div class="card">
+          <span class="card-icon" style="color:#3fe28f;"><i class="fas fa-microchip"></i></span>
+          <h3>Electrónica</h3>
+          <p>Explora el mundo de los circuitos electrónicos y dispositivos inteligentes.</p>
+          <button class="info-btn" data-course="electronica">Más Información</button>
+        </div>
+        <div class="card">
+          <span class="card-icon" style="color:#ff8800;"><i class="fas fa-utensils"></i></span>
+          <h3>Gastronomía y Alimentación</h3>
+          <p>Despierta tu pasión por la cocina y las artes culinarias.</p>
+          <button class="info-btn" data-course="gastronomia">Más Información</button>
+        </div>
+        <div class="card">
+          <span class="card-icon" style="color:#ff4f4f;"><i class="fas fa-car"></i></span>
+          <h3>Mecánica Automotriz</h3>
+          <p>Aprende a diagnosticar, reparar y mantener vehículos automotores.</p>
+          <button class="info-btn" data-course="mecanica">Más Información</button>
+        </div>
+        <div class="card">
+          <span class="card-icon" style="color:#4f8bff;"><i class="fas fa-child"></i></span>
+          <h3>Educación Humanística Primaria</h3>
+          <p>Aprendizajes elementales del 1ro. a 6to. con enfoque humanístico.</p>
+          <button class="info-btn" data-course="primaria">Más Información</button>
+        </div>
+        <div class="card">
+          <span class="card-icon" style="color:#8b4fff;"><i class="fas fa-graduation-cap"></i></span>
+          <h3>Educación Humanística Secundaria</h3>
+          <p>Aprendizajes aplicados y complementarios del 1ro. a 3ro.</p>
+          <button class="info-btn" data-course="secundaria">Más Información</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <p>Contacto: <a href="mailto:mamnicruzjhoan@gmail.com">mamanicruzjhoan@gmail.com</a> | Tel: 67248911</p>
+    <p>Ubicación: Llallagua, Potosí, Bolivia</p>
+  </footer>
+
+  <!-- Modal para detalles de cursos -->
+  <div id="course-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modal-title"></h2>
+      <p id="modal-description"></p>
+      <!-- Aquí puedes agregar más elementos como listas, imágenes, etc., si lo deseas -->
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
